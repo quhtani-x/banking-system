@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}dashboard{% endblock %}
+{% block content %}
+
+<!-- the big balance card -->
+<div class="balance-card">
+  <div class="hello">hey {{ user.username }}</div>
+  <div class="balance">${{ "%.2f"|format(user.balance) }}</div>
+  <div class="muted">available balance</div>
+</div>
+
+<div class="actions">
+  <!-- deposit -->
+  <div class="card">
+    <h3>deposit</h3>
+    <form method="post" action="{{ url_for('deposit') }}">
+      <input name="amount" type="number" step="0.01" placeholder="amount" required />
+      <button>add money</button>
+    </form>
+  </div>
+
+  <!-- withdraw -->
+  <div class="card">
+    <h3>withdraw</h3>
+    <form method="post" action="{{ url_for('withdraw') }}">
+      <input name="amount" type="number" step="0.01" placeholder="amount" required />
+      <button>take out</button>
+    </form>
+  </div>
+
+  <!-- transfer -->
+  <div class="card">
+    <h3>transfer</h3>
+    <form method="post" action="{{ url_for('transfer') }}">
+      <input name="to" placeholder="send to username" required />
+      <input name="amount" type="number" step="0.01" placeholder="amount" required />
+      <button>send</button>
+    </form>
+  </div>
+</div>
+
+<!-- recent history -->
+<div class="card">
+  <h3>recent activity</h3>
+  {% if txs %}
+  <table>
+    <tr><th>when</th><th>type</th><th>note</th><th>amount</th></tr>
+    {% for t in txs %}
+    <tr>
+      <td>{{ t.created }}</td>
+      <td>{{ t.kind }}</td>
+      <td class="muted">{{ t.note }}</td>
+      <td class="{{ 'pos' if t.amount >= 0 else 'neg' }}">
+        {{ "%+.2f"|format(t.amount) }}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">no transactions yet</p>
+  {% endif %}
+</div>
+
+{% endblock %}

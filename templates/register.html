@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}register{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>create account</h1>
+  <form method="post">
+    <input name="username" placeholder="pick a username" required />
+    <input name="password" type="password" placeholder="pick a password" required />
+    <button>register</button>
+  </form>
+  <p class="muted">already have one? <a href="{{ url_for('login') }}">log in</a></p>
+</div>
+{% endblock %}

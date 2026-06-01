@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- base layout, every page extends this -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MyBank{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">🏦 MyBank</div>
+    <div>
+      {% if session.user_id %}
+        <a href="{{ url_for('dashboard') }}">dashboard</a>
+        <a href="{{ url_for('logout') }}">logout</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- flash messages show here -->
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}
+        <div class="flash">{{ m }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
