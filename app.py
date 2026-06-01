@@ -6,10 +6,11 @@ from functools import wraps
 from flask import (Flask, g, render_template, request, redirect,
                    url_for, session, flash)
 from werkzeug.security import generate_password_hash, check_password_hash
+# DISCLAIMER , some  comments has been added by Ai as my code didnt have much comments and i told the Ai to explain the code , also remove dead commented code
 
 # a little online bank. you can register, log in, deposit, withdraw and
 # transfer money to other users. everything is stored in sqlite and
-# passwords are hashed (never plain text).
+# passwords are hashed (never plain text for obvious reasons lol).
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-key-change-me")
